@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://cf5m1mogfv2yw"]
+
+[ext_resource type="Texture2D" uid="uid://c36wo4coo86oj" path="res://Assets/Images/image-screen-win.png" id="1_41y0q"]
+[ext_resource type="Script" uid="uid://c2gtfuhyq1i67" path="res://menu_win.gd" id="1_crd58"]
+[ext_resource type="FontFile" uid="uid://bkblqcoh5l1f0" path="res://Assets/Fonts/BitcountGridDouble-VariableFont_CRSV,ELSH,ELXP,slnt,wght.ttf" id="2_crd58"]
+
+[node name="Menu_Win" type="Control" unique_id=517825023]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_crd58")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1675132530]
+layout_mode = 0
+offset_left = -14.0
+offset_top = -9.0
+offset_right = 1168.0
+offset_bottom = 672.0
+color = Color(0.8833333, 1, 0, 1)
+
+[node name="png" type="TextureRect" parent="." unique_id=1301697246]
+layout_mode = 0
+offset_left = -166.0
+offset_top = -87.0
+offset_right = 1281.0
+offset_bottom = 636.0
+texture = ExtResource("1_41y0q")
+expand_mode = 1
+
+[node name="YouWon" type="Label" parent="." unique_id=144250905]
+layout_mode = 0
+offset_left = 227.0
+offset_top = 43.0
+offset_right = 953.0
+offset_bottom = 182.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0.0333333, 0, 1, 0)
+theme_override_fonts/font = ExtResource("2_crd58")
+theme_override_font_sizes/font_size = 110
+text = "YOU WON !!!"
+
+[node name="Restart" type="Button" parent="." unique_id=1957946883]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 508.0
+offset_right = 488.99628
+offset_bottom = 724.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0.19999993, 1, 0, 1)
+theme_override_fonts/font = ExtResource("2_crd58")
+theme_override_font_sizes/font_size = 72
+text = "MAIN MENU"
+flat = true
+
+[connection signal="pressed" from="Restart" to="." method="_on_restart_pressed"]

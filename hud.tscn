@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://vjbkiier86md"]
+
+[ext_resource type="Texture2D" uid="uid://kg7d1ba25rbm" path="res://Assets/Images/hud_coin.png" id="1_37p78"]
+[ext_resource type="Script" uid="uid://b07dxifq6s0w6" path="res://hud.gd" id="1_64ctp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xy155"]
+bg_color = Color(0, 0, 0, 0.3137255)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="FontVariation" id="FontVariation_37p78"]
+
+[node name="HUD" type="CanvasLayer" unique_id=2080039741]
+script = ExtResource("1_64ctp")
+
+[node name="Panel" type="Panel" parent="." unique_id=566706793]
+offset_left = 24.0
+offset_top = 19.0
+offset_right = 162.0
+offset_bottom = 60.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_xy155")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=599139827]
+offset_left = 28.0
+offset_top = 20.0
+offset_right = 68.0
+offset_bottom = 60.0
+texture = ExtResource("1_37p78")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="." unique_id=127151835]
+offset_left = 69.0
+offset_top = 19.0
+offset_right = 109.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0.89, 0.53400004, 0, 1)
+theme_override_fonts/font = SubResource("FontVariation_37p78")
+theme_override_font_sizes/font_size = 27
+text = "x"
+
+[node name="CoinsLable" type="Label" parent="." unique_id=1899922533]
+offset_left = 88.0
+offset_top = 16.0
+offset_right = 129.0
+offset_bottom = 61.0
+theme_override_colors/font_color = Color(0.89, 0.53400004, 0, 1)
+theme_override_fonts/font = SubResource("FontVariation_37p78")
+theme_override_font_sizes/font_size = 32
+text = "##"

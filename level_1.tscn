@@ -1,0 +1,399 @@
+[gd_scene format=3 uid="uid://c0raoq7kqfh2h"]
+
+[ext_resource type="Script" uid="uid://bbusclfyooj0t" path="res://level_1.gd" id="1_5hph3"]
+[ext_resource type="PackedScene" uid="uid://cnii03he7m13x" path="res://player.tscn" id="2_hbghi"]
+[ext_resource type="Environment" uid="uid://dadq34w6fat6f" path="res://Resources/level1_environment.tres" id="4_ihfcg"]
+[ext_resource type="MeshLibrary" uid="uid://62yi6psrb4rk" path="res://Resources/world-blocks-v1.tres" id="5_5hph3"]
+[ext_resource type="PackedScene" uid="uid://owyu6htuhkiy" path="res://coin.tscn" id="5_rka8t"]
+[ext_resource type="PackedScene" uid="uid://vjbkiier86md" path="res://hud.tscn" id="7_j7kpp"]
+[ext_resource type="PackedScene" uid="uid://uiekiisegc12" path="res://enemy.tscn" id="8_bjebc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xy155"]
+size = Vector3(1.2620544, 2.1837158, 0.78518677)
+
+[node name="Level 1" type="Node3D" unique_id=613748837]
+script = ExtResource("1_5hph3")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1095512382]
+transform = Transform3D(0.79241884, 0.36830196, -0.4862367, -2.1187698e-09, 0.79713887, 0.60379606, 0.6099774, -0.47845936, 0.63166785, -5.9668117, 6, 3.0682359)
+light_energy = 3.25
+shadow_enabled = true
+
+[node name="Player" parent="." unique_id=1057729971 instance=ExtResource("2_hbghi")]
+transform = Transform3D(0.999986, 0, 0.0052848104, 0, 1, 0, -0.0052848104, 0, 0.999986, -2.0118914, 3.319049, -6.55404)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=237931918]
+environment = ExtResource("4_ihfcg")
+
+[node name="GridMap" type="GridMap" parent="." unique_id=1077764018]
+mesh_library = ExtResource("5_5hph3")
+collision_layer = 2
+data = {
+"cells": PackedInt32Array(65532, 0, 1048579, 65533, 0, 1048578, 65533, 65535, 655360, 65534, 65535, 655360, 65535, 65535, 655360, 0, 65535, 655360, 0, 65534, 655360, 1, 65534, 655362, 65535, 0, 1048578, 65534, 0, 1048578, 0, 0, 1048578, 1, 0, 655363, 1, 65535, 655362, 1, 65533, 655362, 1, 65532, 655362, 1, 65531, 655362, 1, 65530, 655362, 1, 65529, 1441795, 0, 65529, 1441794, 65533, 65529, 1441794, 65532, 65529, 3, 65532, 65530, 2, 65532, 65531, 2, 65532, 65532, 2, 65533, 65532, 655360, 65533, 65533, 655360, 65533, 65534, 655360, 65532, 65535, 2, 65534, 65534, 655360, 65535, 65534, 655360, 65535, 65533, 655360, 0, 65533, 655360, 65534, 65533, 655360, 65535, 65532, 655360, 0, 65532, 655360, 65534, 65532, 655360, 65534, 65531, 655360, 65535, 65531, 655360, 0, 65531, 655360, 0, 65530, 655360, 65535, 65530, 655360, 65534, 65530, 655360, 65533, 65530, 655360, 65533, 65531, 655360, 65534, 65529, 1048579, 65535, 65528, 1441795, 65535, 65526, 1441795, 65535, 65524, 1441795, 65535, 65522, 1441795, 65535, 65520, 1441795, 65534, 65527, 3, 65534, 65525, 3, 65534, 65523, 3, 65534, 65521, 3, 65534, 65528, 2, 65534, 65526, 2, 65534, 65524, 2, 65534, 65522, 2, 65534, 65520, 2, 65535, 65521, 655362, 65535, 65523, 655362, 65535, 65525, 655362, 65535, 65527, 655362, 65535, 65529, 655362, 65535, 65519, 0, 65535, 65518, 0, 65534, 65518, 0, 65534, 65519, 0, 65533, 65519, 0, 65533, 65518, 0, 65532, 65519, 0, 65532, 65518, 0, 131067, 65519, 5, 131067, 65518, 5, 131066, 65519, 4, 131066, 65518, 4, 131065, 65519, 0, 131065, 65518, 0, 196600, 65519, 5, 196600, 65518, 5, 196599, 65519, 4, 196599, 65518, 4, 196597, 65519, 0, 196597, 65518, 0, 196598, 65518, 0, 196598, 65519, 0, 131061, 65519, 0, 131061, 65518, 0, 131062, 65519, 0, 131063, 65519, 0, 131064, 65519, 0, 131064, 65518, 0, 131063, 65518, 0, 131062, 65518, 0, 65531, 65519, 0, 65530, 65519, 0, 65529, 65519, 0, 65528, 65519, 0, 65527, 65519, 0, 65526, 65519, 0, 65525, 65519, 0, 65531, 65518, 0, 65530, 65518, 0, 65529, 65518, 0, 65528, 65518, 0, 65527, 65518, 0, 65526, 65518, 0, 65525, 65518, 0, 262132, 65518, 0, 262132, 65519, 0, 262133, 65519, 4, 262133, 65518, 4, 262134, 65519, 5, 262134, 65518, 5, 262131, 65518, 0, 262131, 65519, 0, 262130, 65518, 0, 262130, 65519, 0, 262130, 65520, 0, 262131, 65520, 0, 262131, 65521, 0, 262131, 65522, 0, 262131, 65523, 0, 262131, 65524, 0, 262131, 65525, 0, 262131, 65526, 0, 262131, 65527, 0, 262130, 65521, 0, 262130, 65522, 0, 262130, 65523, 0, 262130, 65524, 0, 262130, 65525, 0, 262130, 65526, 0, 262130, 65527, 0, 65522, 65531, 1, 65522, 65532, 1, 65522, 65533, 1, 65523, 65531, 1, 65523, 65532, 1, 65523, 65533, 1, 65522, 65534, 1, 65522, 65535, 1, 65522, 0, 1, 65522, 1, 1, 65522, 2, 1, 65522, 3, 1, 65523, 65535, 1, 65523, 0, 1, 65523, 1, 1, 65523, 2, 1, 65523, 3, 1, 65523, 65530, 1048581, 65522, 65530, 1048581, 65521, 5, 1, 131056, 6, 1, 131059, 10, 0, 131058, 10, 0, 131058, 7, 1, 131059, 9, 0, 131058, 9, 0, 131059, 11, 0, 131058, 11, 0, 65522, 14, 1, 65523, 14, 1, 65522, 15, 1, 65522, 16, 1, 65522, 17, 1, 65522, 18, 1, 65522, 19, 1, 65523, 15, 1, 65523, 16, 1, 65523, 17, 1, 65523, 18, 1, 65523, 19, 1, 65522, 22, 1, 65523, 22, 1, 65522, 24, 1, 65523, 24, 1, 65522, 27, 1, 65523, 27, 1, -131085, 30, 1048581, -131086, 30, 1048581, -131085, 31, 1048577, -131086, 31, 1048577, -131085, 32, 1048577, -131086, 32, 1048577, -131085, 35, 1048580, -131086, 35, 1048580, -131086, 36, 1441796, -131085, 36, 1441796, -131085, 37, 1441797, -131086, 37, 1441797, -131086, 38, 1048581, -131085, 38, 1048581, -131086, 40, 1048581, -131085, 40, 1048581, -131086, 41, 1048580, -131085, 41, 1048580, -131086, 43, 1048576, -131085, 43, 1048576, -65550, 43, 1048580, -65549, 43, 1048580, -65550, 45, 1048576, -65549, 45, 1048576, -131086, 45, 1048576, -131085, 45, 1048576, -13, 45, 1048580, -14, 45, 1048580, -65550, 47, 1048576, -65549, 47, 1048576, -131085, 47, 1048576, -131086, 47, 1048576, -14, 47, 1048576, -13, 47, 1048576, 65522, 47, 1048580, 65523, 47, 1048580, 65522, 50, 1048581, 65523, 50, 1048581, 65522, 54, 1048581, 65523, 54, 1048581, 65522, 48, 1441797, 65523, 48, 1441797, 65522, 51, 1441797, 65523, 51, 1441797, 65522, 55, 1441797, 65523, 55, 1441797, 65522, 58, 1441797, 65523, 58, 1441797, 65522, 57, 1048581, 65523, 57, 1048581, 131070, 65532, 1, 131071, 65532, 1, 131071, 65531, 1, 131070, 65531, 1, 131071, 65535, 1, 131070, 65535, 1, 131070, 0, 1, 131071, 0, 1, 65536, 65532, 1, 65537, 65535, 1, 65537, 65530, 1, 131068, 65530, 1, 131068, 65529, 1, 131069, 65529, 1, 131068, 0, 1, 65523, 65534, 1, 65522, 60, 0, 65523, 60, 0, 65522, 62, 0, 65522, 65, 1048580, 65523, 62, 1048576, 65523, 65, 1048580, 65523, 67, 983046, 65522, 67, 983046, 65522, 69, 983046, 65523, 69, 983046, 65522, 71, 983046, 65523, 71, 983046, 65522, 73, 983044, 65523, 73, 983044, 65522, 75, 983044, 65523, 75, 983044, 65523, 77, 458753, 65522, 77, 458753, 65522, 78, 458753, 65523, 78, 458753, 65522, 79, 458753, 65523, 79, 458753, 65522, 81, 458752, 65523, 81, 458752, 65522, 82, 458752, 65523, 82, 458752, 65522, 83, 458752, 65523, 83, 458752, 65522, 84, 458752, 65522, 85, 458752, 65522, 86, 458752, 65522, 87, 458752, 65523, 84, 458752, 65523, 85, 458752, 65523, 86, 458752, 65523, 87, 458752, 65521, 88, 3, 65521, 89, 2, 65524, 88, 1441795, 65524, 89, 655362, 65522, 90, 1048578, 65523, 90, 1048578, 65521, 90, 1048579, 65524, 90, 655363, 65522, 88, 655360, 65522, 89, 655360, 65523, 88, 655360, 65523, 89, 655360, -131085, 34, 655361, -131086, 34, 655361, -131085, 33, 655361, -131086, 33, 655361, -131073, 42, 655361)
+}
+metadata/_editor_floor_ = Vector3(0, -3, 0)
+
+[node name="FallZone" type="Area3D" parent="." unique_id=301734351]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6.227867, 0)
+collision_layer = 16
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FallZone" unique_id=479632279]
+transform = Transform3D(-185.70496, 0, 0, 0, -13.19616, 0, 0, 0, 446.02856, 23.754343, -25.295172, 15.292758)
+shape = SubResource("BoxShape3D_xy155")
+
+[node name="Coins" type="Node3D" parent="." unique_id=1950832802]
+
+[node name="Coin21" parent="Coins" unique_id=1694626702 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.044865, 8.47339, -26.226479)
+hud = NodePath("../../HUD")
+
+[node name="Coin24" parent="Coins" unique_id=610402976 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.044865, 8.47339, -17.620457)
+hud = NodePath("../../HUD")
+
+[node name="Coin35" parent="Coins" unique_id=1919063942 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.044865, 1.4417369, -8.798546)
+hud = NodePath("../../HUD")
+
+[node name="Coin36" parent="Coins" unique_id=740780366 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.044865, 1.4417369, -3.8469605)
+hud = NodePath("../../HUD")
+
+[node name="Coin37" parent="Coins" unique_id=1569230791 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.044865, 1.4417369, 2.04885)
+hud = NodePath("../../HUD")
+
+[node name="Coin39" parent="Coins" unique_id=1407026008 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.10082, 1.4417369, 11.012289)
+hud = NodePath("../../HUD")
+
+[node name="Coin40" parent="Coins" unique_id=1888664674 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.936737, 3.3728669, 14.988203)
+hud = NodePath("../../HUD")
+
+[node name="Coin42" parent="Coins" unique_id=2018264429 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -25.886923, 4.4481845, 18.550055)
+hud = NodePath("../../HUD")
+
+[node name="Coin44" parent="Coins" unique_id=1205895102 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -25.886923, 4.4481845, 20.609272)
+hud = NodePath("../../HUD")
+
+[node name="Coin46" parent="Coins" unique_id=1604498318 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -25.886923, 4.4481845, 22.25772)
+hud = NodePath("../../HUD")
+
+[node name="Coin48" parent="Coins" unique_id=1611524818 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -25.886923, 4.4481845, 23.776197)
+hud = NodePath("../../HUD")
+
+[node name="Coin50" parent="Coins" unique_id=539187162 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -25.886923, 1.6217594, 29.548683)
+hud = NodePath("../../HUD")
+
+[node name="Coin54" parent="Coins" unique_id=2013857080 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -25.886923, 1.6217594, 33.57633)
+hud = NodePath("../../HUD")
+
+[node name="Coin56" parent="Coins" unique_id=1043018531 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -25.886923, 1.6217594, 35.85376)
+hud = NodePath("../../HUD")
+
+[node name="Coin58" parent="Coins" unique_id=1915629017 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -25.886923, 1.6217594, 38.112743)
+hud = NodePath("../../HUD")
+
+[node name="Coin60" parent="Coins" unique_id=222816421 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -25.886923, 1.6217594, 45.10855)
+hud = NodePath("../../HUD")
+
+[node name="Coin61" parent="Coins" unique_id=622238359 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -25.886923, 1.6217594, 49.185616)
+hud = NodePath("../../HUD")
+
+[node name="Coin62" parent="Coins" unique_id=820367965 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -25.886923, 1.6217594, 54.999718)
+hud = NodePath("../../HUD")
+
+[node name="Coin63" parent="Coins" unique_id=795362820 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -25.978344, -4.2640014, 64.337166)
+hud = NodePath("../../HUD")
+
+[node name="Coin68" parent="Coins" unique_id=2142017302 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -25.978344, -4.5323377, 67.8998)
+hud = NodePath("../../HUD")
+
+[node name="Coin69" parent="Coins" unique_id=1099764769 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -25.978344, -4.700113, 74.282776)
+hud = NodePath("../../HUD")
+
+[node name="Coin70" parent="Coins" unique_id=593566801 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -25.978344, -4.8683925, 76.85645)
+hud = NodePath("../../HUD")
+
+[node name="Coin71" parent="Coins" unique_id=449370464 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -25.978344, -4.8683925, 81.57041)
+hud = NodePath("../../HUD")
+
+[node name="Coin72" parent="Coins" unique_id=1795508302 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -25.978344, -2.0689285, 86.87269)
+hud = NodePath("../../HUD")
+
+[node name="Coin73" parent="Coins" unique_id=91374551 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -25.978344, -0.25702953, 90.74977)
+hud = NodePath("../../HUD")
+
+[node name="Coin74" parent="Coins" unique_id=1393467104 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -25.978344, 1.8050139, 94.83364)
+hud = NodePath("../../HUD")
+
+[node name="Coin75" parent="Coins" unique_id=619493523 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -25.978344, 1.1402407, 97.1841)
+hud = NodePath("../../HUD")
+
+[node name="Coin76" parent="Coins" unique_id=1177693202 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -25.978344, 1.1402407, 100.75641)
+hud = NodePath("../../HUD")
+
+[node name="Coin77" parent="Coins" unique_id=1727634699 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -25.978344, 1.1402407, 103.40137)
+hud = NodePath("../../HUD")
+
+[node name="Coin78" parent="Coins" unique_id=129982271 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -25.978344, 1.3213115, 110.013565)
+hud = NodePath("../../HUD")
+
+[node name="Coin79" parent="Coins" unique_id=1534443973 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -25.978344, 1.4291356, 115.87732)
+hud = NodePath("../../HUD")
+
+[node name="Coin80" parent="Coins" unique_id=1429066713 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -25.978344, 2.6403725, 121.08167)
+hud = NodePath("../../HUD")
+
+[node name="Coin81" parent="Coins" unique_id=1180973476 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -25.978344, 2.6403725, 125.28823)
+hud = NodePath("../../HUD")
+
+[node name="Coin82" parent="Coins" unique_id=1713113336 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -26.125933, 2.6403725, 131.64526)
+hud = NodePath("../../HUD")
+
+[node name="Coin83" parent="Coins" unique_id=1046802693 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -25.978344, 2.6403725, 135.554)
+hud = NodePath("../../HUD")
+
+[node name="Coin85" parent="Coins" unique_id=142795817 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -25.978344, 2.6403725, 143.398)
+hud = NodePath("../../HUD")
+
+[node name="Coin86" parent="Coins" unique_id=139409485 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -25.978344, 2.6403725, 146.89275)
+hud = NodePath("../../HUD")
+
+[node name="Coin87" parent="Coins" unique_id=771081086 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -25.978344, 2.6403725, 151.09157)
+hud = NodePath("../../HUD")
+
+[node name="Coin88" parent="Coins" unique_id=1843759691 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -25.978344, 2.6403725, 154.47752)
+hud = NodePath("../../HUD")
+
+[node name="Coin89" parent="Coins" unique_id=2108923514 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -25.978344, 2.6403725, 156.38454)
+hud = NodePath("../../HUD")
+
+[node name="Coin90" parent="Coins" unique_id=1731791923 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -25.978344, 2.6403725, 158.63016)
+hud = NodePath("../../HUD")
+
+[node name="Coin91" parent="Coins" unique_id=972805550 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -25.978344, 2.6403725, 164.10562)
+hud = NodePath("../../HUD")
+
+[node name="Coin92" parent="Coins" unique_id=156567298 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -25.978344, 2.6403725, 166.79433)
+hud = NodePath("../../HUD")
+
+[node name="Coin93" parent="Coins" unique_id=1135896952 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -25.978344, 2.6403725, 169.67923)
+hud = NodePath("../../HUD")
+
+[node name="Coin95" parent="Coins" unique_id=2028497582 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -25.978344, 2.6403725, 172.32568)
+hud = NodePath("../../HUD")
+
+[node name="Coin96" parent="Coins" unique_id=628385111 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -25.978344, 2.6403725, 175.02496)
+hud = NodePath("../../HUD")
+
+[node name="Coin97" parent="Coins" unique_id=202764407 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -25.978344, 2.6403725, 178.5389)
+hud = NodePath("../../HUD")
+
+[node name="Coin98" parent="Coins" unique_id=1283802074 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -25.978344, 2.6403725, 179.49214)
+hud = NodePath("../../HUD")
+
+[node name="Coin99" parent="Coins" unique_id=212144147 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -25.978344, 2.6403725, 180.4539)
+hud = NodePath("../../HUD")
+
+[node name="Coin100" parent="Coins" unique_id=680832534 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -27.688702, 2.6403725, 180.4539)
+hud = NodePath("../../HUD")
+
+[node name="Coin101" parent="Coins" unique_id=2140970375 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -24.6031, 2.6403725, 180.4539)
+hud = NodePath("../../HUD")
+
+[node name="Coin94" parent="Coins" unique_id=1774903939 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.39942932)
+hud = NodePath("../../HUD")
+
+[node name="Coin84" parent="Coins" unique_id=1012518514 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -25.978344, 2.6403725, 139.39038)
+hud = NodePath("../../HUD")
+
+[node name="Coin65" parent="Coins" unique_id=1016095713 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -25.978344, -4.2640014, 66.03831)
+hud = NodePath("../../HUD")
+
+[node name="Coin52" parent="Coins" unique_id=74049017 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -25.886923, 1.6217594, 31.384628)
+hud = NodePath("../../HUD")
+
+[node name="Coin41" parent="Coins" unique_id=458111428 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.09309, 3.3728669, 13.137772)
+hud = NodePath("../../HUD")
+
+[node name="Coin25" parent="Coins" unique_id=1176478290 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.044865, 8.47339, -31.932426)
+hud = NodePath("../../HUD")
+
+[node name="Coin26" parent="Coins" unique_id=1287597887 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.218105, 8.47339, -33.879112)
+hud = NodePath("../../HUD")
+
+[node name="Coin28" parent="Coins" unique_id=1181946728 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(0.12129639, 0, -0.99261636, 0, 1, 0, 0.99261636, 0, 0.12129639, -13.082801, 4.5628986, -33.879112)
+hud = NodePath("../../HUD")
+
+[node name="Coin33" parent="Coins" unique_id=1416974415 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(0.12129639, 0, -0.99261636, 0, 1, 0, 0.99261636, 0, 0.12129639, -18.008358, 6.5585446, -34.015396)
+hud = NodePath("../../HUD")
+
+[node name="Coin66" parent="Coins" unique_id=1526555928 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(0.12129639, 0, -0.99261636, 0, 1, 0, 0.99261636, 0, 0.12129639, -15.664867, 5.555721, -34.015396)
+hud = NodePath("../../HUD")
+
+[node name="Coin67" parent="Coins" unique_id=922845857 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(0.12129639, 0, -0.99261636, 0, 1, 0, 0.99261636, 0, 0.12129639, -20.106081, 7.588781, -34.015396)
+hud = NodePath("../../HUD")
+
+[node name="Coin34" parent="Coins" unique_id=599282822 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(0.12129639, 0, -0.99261636, 0, 1, 0, 0.99261636, 0, 0.12129639, -9.805828, 3.2723289, -34.229424)
+hud = NodePath("../../HUD")
+
+[node name="Coin30" parent="Coins" unique_id=1083364814 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(0.12129639, 0, -0.99261636, 0, 1, 0, 0.99261636, 0, 0.12129639, -6.3788075, 2.4323144, -34.11293)
+hud = NodePath("../../HUD")
+
+[node name="Coin31" parent="Coins" unique_id=693740909 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(0.12129639, 0, -0.99261636, 0, 1, 0, 0.99261636, 0, 0.12129639, -4.3788075, 2.4323144, -34.071373)
+hud = NodePath("../../HUD")
+
+[node name="Coin32" parent="Coins" unique_id=2056642565 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(0.12129639, 0, -0.99261636, 0, 1, 0, 0.99261636, 0, 0.12129639, -2.3788075, 2.4323144, -33.804066)
+hud = NodePath("../../HUD")
+
+[node name="Coin23" parent="Coins" unique_id=798779375 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.044865, 8.47339, -21.973486)
+hud = NodePath("../../HUD")
+
+[node name="Coin2" parent="Coins" unique_id=1470856042 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0921922, 2.3101037, -15.033012)
+hud = NodePath("../../HUD")
+
+[node name="Coin3" parent="Coins" unique_id=1192787759 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0921922, 2.3101037, -17.033012)
+hud = NodePath("../../HUD")
+
+[node name="Coin6" parent="Coins" unique_id=829184883 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0921922, 2.3101037, -19.033012)
+hud = NodePath("../../HUD")
+
+[node name="Coin7" parent="Coins" unique_id=60434843 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0921922, 2.3101037, -21.033012)
+hud = NodePath("../../HUD")
+
+[node name="Coin11" parent="Coins" unique_id=1993071765 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0921922, 2.3101037, -31.033012)
+hud = NodePath("../../HUD")
+
+[node name="Coin13" parent="Coins" unique_id=879086283 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0921922, 2.3101037, -29.033012)
+hud = NodePath("../../HUD")
+
+[node name="Coin15" parent="Coins" unique_id=321735957 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0921922, 2.3101037, -27.033012)
+hud = NodePath("../../HUD")
+
+[node name="Coin18" parent="Coins" unique_id=755273241 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0921922, 2.3101037, -25.033012)
+hud = NodePath("../../HUD")
+
+[node name="Coin19" parent="Coins" unique_id=187997390 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0921922, 2.3101037, -23.033012)
+hud = NodePath("../../HUD")
+
+[node name="Coin20" parent="Coins" unique_id=1598606747 node_paths=PackedStringArray("hud") instance=ExtResource("5_rka8t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0921922, 2.3101037, -13.033012)
+hud = NodePath("../../HUD")
+
+[node name="HUD" parent="." unique_id=2080039741 instance=ExtResource("7_j7kpp")]
+
+[node name="Enemies" type="Node3D" parent="." unique_id=938394601]
+
+[node name="Enemy" parent="Enemies" unique_id=246058509 instance=ExtResource("8_bjebc")]
+transform = Transform3D(0.118123434, 0, -0.99299896, 0, 1, 0, 0.99299896, 0, 0.118123434, 1, 3, -11)
+
+[node name="Enemy2" parent="Enemies" unique_id=2111999325 instance=ExtResource("8_bjebc")]
+transform = Transform3D(0.118123434, 0, -0.99299896, 0, 1, 0, 0.99299896, 0, 0.118123434, -5, 3, -8)
+
+[node name="Enemy3" parent="Enemies" unique_id=377892610 instance=ExtResource("8_bjebc")]
+transform = Transform3D(0.118123434, 0, -0.99299896, 0, 1, 0, 0.99299896, 0, 0.118123434, 3, 3, -9)
+
+[node name="Enemy4" parent="Enemies" unique_id=1100676711 instance=ExtResource("8_bjebc")]
+transform = Transform3D(0.118123434, 0, -0.99299896, 0, 1, 0, 0.99299896, 0, 0.118123434, 3, 3, -4)
+
+[node name="Enemy5" parent="Enemies" unique_id=1649325772 instance=ExtResource("8_bjebc")]
+transform = Transform3D(0.118123434, 0, -0.99299896, 0, 1, 0, 0.99299896, 0, 0.118123434, -26, 1.2137573, -6.811978)
+
+[node name="Enemy8" parent="Enemies" unique_id=1846321754 instance=ExtResource("8_bjebc")]
+transform = Transform3D(0.118123434, 0, -0.99299896, 0, 1, 0, 0.99299896, 0, 0.118123434, -26, 1.2137573, -5.5151086)
+
+[node name="Enemy9" parent="Enemies" unique_id=707487513 instance=ExtResource("8_bjebc")]
+transform = Transform3D(0.118123434, 0, -0.99299896, 0, 1, 0, 0.99299896, 0, 0.118123434, -26, 1.2137573, -1.8187816)
+
+[node name="Enemy10" parent="Enemies" unique_id=1480536110 instance=ExtResource("8_bjebc")]
+transform = Transform3D(0.118123434, 0, -0.99299896, 0, 1, 0, 0.99299896, 0, 0.118123434, -26, 1.2137573, -0.26630473)
+
+[node name="Enemy11" parent="Enemies" unique_id=619773986 instance=ExtResource("8_bjebc")]
+transform = Transform3D(0.118123434, 0, -0.99299896, 0, 1, 0, 0.99299896, 0, 0.118123434, -26, 1.2137573, 5.112404)
+
+[node name="Enemy6" parent="Enemies" unique_id=84621404 instance=ExtResource("8_bjebc")]
+transform = Transform3D(0.118123434, 0, -0.99299896, 0, 1, 0, 0.99299896, 0, 0.118123434, -26.1996, 8.338522, -23.904577)
+
+[node name="Enemy12" parent="Enemies" unique_id=1581202290 instance=ExtResource("8_bjebc")]
+transform = Transform3D(0.118123434, 0, -0.99299896, 0, 1, 0, 0.99299896, 0, 0.118123434, -26.175339, 8.338522, -19.904577)
+
+[node name="Enemy13" parent="Enemies" unique_id=841564727 instance=ExtResource("8_bjebc")]
+transform = Transform3D(0.118123434, 0, -0.99299896, 0, 1, 0, 0.99299896, 0, 0.118123434, -26.175339, 8.338522, -28.904577)
+
+[node name="Enemy7" parent="Enemies" unique_id=640081233 instance=ExtResource("8_bjebc")]
+transform = Transform3D(0.118123434, 0, -0.99299896, 0, 1, 0, 0.99299896, 0, 0.118123434, -26, 8.23292, -33.797844)
+
+[node name="PlatformM" type="Node3D" parent="." unique_id=380408197]
+
+[connection signal="body_entered" from="FallZone" to="Player" method="_on_fall_zone_body_entered"]
