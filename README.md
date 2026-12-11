@@ -8,4 +8,5 @@ USE THE ARROW KEYS TO MOVE AND THE 'A' &'D' TO MOVR YR CAMERA!
 
 ENJOY!!!
 
-(It will take a while to load.....    
+(I have used ai to fix 2-3 bugs )
+(It will take a while to load.....  )  
